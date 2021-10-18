@@ -11,4 +11,4 @@ Communication between the webserver and SQL server is performed via HTTP. Commun
 ## Table of contents
 1. [Web server](https://github.com/seraogianluca/football-reservations/wiki/Web-server)
 2. [SQL server](https://github.com/seraogianluca/football-reservations/wiki/SQL-Server)
-3. Erlang server
+3. [Erlang server](https://github.com/seraogianluca/football-reservations/wiki/Erlang-server)
