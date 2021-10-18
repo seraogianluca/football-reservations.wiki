@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 The webserver is the system front-end. It exposes a UI accessible via browser to let users interact with the system. It exploits two different backend services:
 
