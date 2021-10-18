@@ -6,7 +6,9 @@ In the following, there is a view of the system architecture.
 
 <img src="https://github.com/seraogianluca/football-reserevations/blob/main/docs/architecture.png" width="500" alt="system architecture">
 
+Communication between the webserver and SQL server is performed via HTTP. Communication between the webserver and the Erlang server is performed using the Erlang OTP.
+
 ## Table of contents
-1. Web server
-2. SQL server
+1. [Web server](https://github.com/seraogianluca/football-reserevations/wiki/Web-server)
+2. [SQL server](https://github.com/seraogianluca/football-reserevations/wiki/SQL-Server)
 3. Erlang server
