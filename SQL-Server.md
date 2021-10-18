@@ -1,6 +1,7 @@
-# Introduction
+# SQL Server
+## Introduction
 
-The SQL Server is a RESTful system that manages the incoming REST requests from the web server, forwarding them to the **SQL Database**. The module is implemented using JPA and Hybernate. 
+The SQL Server is a RESTful system that manages the incoming REST requests from the web server, forwarding them to the **SQL Database**. The module is implemented using JPA and Hibernate. 
 
 ## Tables 
 The entities are:
@@ -22,20 +23,37 @@ Both entities are mapped into a **Many To Many** relation.
             @JoinColumn(name = "gameId") }, inverseJoinColumns = { @JoinColumn(name = "playerId") })
     private List<Player> players;
 ```
-This relation is managed by JPA that create the join table "match_booking".
+This relation is managed by JPA that creates the join table "match_booking".
 
 
 <img src="https://github.com/seraogianluca/football-reserevations/blob/main/docs/sql_server/jointable.PNG" width="200" alt="Join Table">
 
-### CRUD operations
-The possible operations on these tables are:
+## CRUD operations
+The possible operations on the tables are:
 * Browse a List of Games (GET)
 * Add a new Game (POST)
 * Book or unbook an existing Game (PUT)
 * Delete an existing Game (DELETE)
 
-Every request (GET, POST, DELETE, PUT) is mapped using the Java annotation **@mapping.**
+Every GET/POST/PUT/DELETE request is mapped using the Java annotation **@Mapping.**
 
-Consistency con Version
+## Managing Concurrency
+
+### Problem
+
+A game can have at most 10 players booked, so we need to provide a system to manage consistently the situation in which a player tries to book a game that was available at search time, but full at booking time. 
+
+### Solutions adopted
+
+The application has a number of reading operations bigger than the writing ones. For this reason, we need an approach that maintains the status (i.e. version) of a given table's row concerning the last time it has been modified.
+
+**Optimistic Locking** is the mechanism that helps us to manage concurrency.
+```
+//Game.java
+ @Version
+    private Long version;
+
+```
+ Through the @Version annotation, coded into the Game entity, every time a game is modified, the version field is updated. During each write operation, the field is checked and compared to the last version the writer saw. If the version is different, an exception is raised, and an error message is forwarded to the webserver in response to its request.
 
 
