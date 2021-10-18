@@ -7,3 +7,6 @@ In the following, there is a view of the system architecture.
 <img src="https://github.com/seraogianluca/football-reserevations/blob/main/docs/architecture.png" width="500" alt="system architecture">
 
 ## Table of contents
+1. Web server
+2. SQL server
+3. Erlang server
