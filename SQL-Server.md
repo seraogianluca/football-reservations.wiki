@@ -6,8 +6,12 @@ The SQL Server is a RESTful system that manages the incoming requests from the w
 The entities are:
 * Player (**player_id**, password, username).
 * Game (**game_id**, pitch_name, player_manager, time, version).
+* Notice (**noticeId**, player, noticeMessage).
+* Message (private String username, private String message, private String timestamp).
 
-Entities are mapped with a bidirectional **Many To Many** relation.
+  
+
+Player and Game entities are mapped with a bidirectional **Many To Many** relation.
 ```
 //Player.java
  @ManyToMany(mappedBy = "players", fetch = FetchType.EAGER)
