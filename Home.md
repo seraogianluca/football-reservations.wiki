@@ -6,7 +6,7 @@ In the following, there is a view of the system architecture.
 
 <img src="https://github.com/seraogianluca/football-reservations/blob/main/docs/architecture.png" width="500" alt="system architecture">
 
-Communication between the webserver and SQL server is performed via HTTP. Communication between the webserver and the Erlang server is performed using the Erlang OTP.
+The webserver uses the EJB server (SQL Database) through context dependency injection. Moreover, it uses an Erlang client to communicate with the Erlang server through the Erlang OTP.
 
 ## Table of contents
 1. [Web server](https://github.com/seraogianluca/football-reservations/wiki/Web-server)
