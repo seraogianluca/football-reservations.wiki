@@ -27,8 +27,6 @@ Player and Game entities are mapped with a bidirectional **Many To Many** relati
 ```
 This relation is managed by JPA that creates the join table "match_booking".
 
-<img src="https://github.com/seraogianluca/football-reserevations/blob/main/docs/sql_server/jointable.PNG" width="200" alt="Join Table">
-
 ## Managing Concurrency
 
 ### Operations
