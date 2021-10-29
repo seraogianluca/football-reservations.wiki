@@ -1,15 +1,14 @@
 ## Introduction
 
-The SQL Server is a service that manages the incoming requests from the webserver. It interacts with the **SQL Database** using [Spring Data JPA](https://spring.io/projects/spring-data-jpa) and [Hibernate](https://hibernate.org). As the webserver, the module is developed using Spring boot. 
-It exploits the **Context dependency injection**. 
+The SQL Server is a service that manages data for the webserver. It interacts with the **SQL Database** using [Spring Data JPA](https://spring.io/projects/spring-data-jpa) and [Hibernate](https://hibernate.org).
+
+It is used in the webserver through the **Context dependency injection**.
+ 
 ## Tables 
 The entities are:
-* Player (**player_id**, password, username).
+* Player (**player_id**, password, username, notices).
 * Game (**game_id**, pitch_name, player_manager, time, version).
 * Notice (**noticeId**, player, noticeMessage).
-* Message (username, message, timestamp).
-
-  
 
 Player and Game entities are mapped with a bidirectional **Many To Many** relation.
 ```
@@ -33,13 +32,13 @@ This relation is managed by JPA that creates the join table "match_booking".
 ## Managing Concurrency
 
 ### Operations
-The possible operations on the tables are:
-* Browse a list of games (GET);
-* Add a new game (POST);
-* Book or unbook an existing game (PUT);
-* Delete an existing game (DELETE).
-
-HTTP requests are mapped in a **@RestController**.
+The possible operations on the data from the UI are:
+* Browse the list of his(er) games (owned/booked).
+* Browse the list of bookable games (not owned/not booked).
+* Browse the list of notices.
+* Create/Delete a game.
+* Book/Unbook a game.
+* Delete a notice (Creation happens when a booked game is deleted).
 
 ### Problems
 A game can have at most 10 players booked, so we need to provide a system to manage consistently the situation in which a player tries to book a game that was available at search time, but could be: 
@@ -57,7 +56,7 @@ The application has more reading operations than the writing ones. For this reas
 
 ```
 
-JPA fully manages the mechanism. Every time a game is modified, the version field is updated. In case of conflicts, JPA  raises an `ObjectOptimisticLockingFailureException`, then we return an error message to the webserver in response to the request.
+JPA fully manages the mechanism. Every time a game is modified, the version field is updated. In case of conflicts, JPA  raises an `ObjectOptimisticLockingFailureException`, then we return an error message to the user.
 
 
 
