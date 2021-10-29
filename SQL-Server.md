@@ -7,7 +7,7 @@ The entities are:
 * Player (**player_id**, password, username).
 * Game (**game_id**, pitch_name, player_manager, time, version).
 * Notice (**noticeId**, player, noticeMessage).
-* Message (private String username, private String message, private String timestamp).
+* Message (username, message, timestamp).
 
   
 
