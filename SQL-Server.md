@@ -1,7 +1,7 @@
 ## Introduction
 
-The SQL Server is a RESTful system that manages the incoming requests from the webserver. It interacts with the **SQL Database** using [Spring Data JPA](https://spring.io/projects/spring-data-jpa) and [Hibernate](https://hibernate.org). As the webserver, the module is developed using Spring boot. 
-
+The SQL Server is a service that manages the incoming requests from the webserver. It interacts with the **SQL Database** using [Spring Data JPA](https://spring.io/projects/spring-data-jpa) and [Hibernate](https://hibernate.org). As the webserver, the module is developed using Spring boot. 
+It exploits the **Context dependency injection**. 
 ## Tables 
 The entities are:
 * Player (**player_id**, password, username).
